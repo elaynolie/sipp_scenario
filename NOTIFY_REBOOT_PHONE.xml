@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE scenario SYSTEM "sipp.dtd">
+
+<scenario name="NOTIFY reboot phone">
+  <send retrans="5000">
+    <![CDATA[
+
+      NOTIFY sip:871900101@[remote_ip]:[remote_port] SIP/2.0
+      Via: SIP/2.0/[transport] [local_ip]:[local_port];rport;branch=[branch]
+      From: "871900101" <sip:871900101@scpl.phone>;tag=[pid]SIPpTag09[call_number]
+      To: <sip:871900101@scpl.phone>
+      Call-ID: [call_id]
+      CSeq: 1 NOTIFY
+      Contact: sip:anonymous@[local_ip]:[local_port]
+      Max-Forwards: 70
+      Supported: notify
+      Event: check-sync;reboot=true
+      X-SCPL-DIRECTION: enduser
+      Content-Length: 0
+
+    ]]>
+  </send>
+
+  <recv response="200" crlf="true">
+  </recv>
+
+  <!-- definition of the response time repartition table (unit is ms)   -->
+  <ResponseTimeRepartition value="10, 20, 30, 40, 50, 100, 150, 200"/>
+
+  <!-- definition of the call length repartition table (unit is ms)     -->
+  <CallLengthRepartition value="10, 50, 100, 500, 1000, 5000, 10000"/>
+
+</scenario>
